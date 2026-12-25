@@ -22,3 +22,14 @@
 :root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) :is(button,.home,.button):not(.secondary){background:linear-gradient(135deg,var(--connect-button),var(--connect-button-light));color:#fff}
 :root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) .secondary{background:var(--connect-panel);border:1px solid var(--connect-border)}
 :root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) footer{color:var(--connect-muted)}
+
+/* Recolor the logo's blue accents without replacing the original artwork or icon. */
+:root[data-connect-theme="blue"] {--connect-logo-filter:none}
+:root[data-connect-theme="red"] {--connect-logo-filter:hue-rotate(160deg)}
+:root[data-connect-theme="orange"] {--connect-logo-filter:hue-rotate(190deg)}
+:root[data-connect-theme="gold"] {--connect-logo-filter:hue-rotate(218deg)}
+:root[data-connect-theme="green"] {--connect-logo-filter:hue-rotate(285deg)}
+:root[data-connect-theme="purple"] {--connect-logo-filter:hue-rotate(65deg)}
+:root[data-connect-theme="pink"] {--connect-logo-filter:hue-rotate(137deg)}
+:root[data-connect-theme="platinum"] {--connect-logo-filter:grayscale(1)}
+img[src="./connect-icon.png"] {filter:var(--connect-logo-filter,none)}
