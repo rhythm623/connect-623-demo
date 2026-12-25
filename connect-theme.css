@@ -1,0 +1,24 @@
+/* Shared CONNECT 623 preview colors. No identity or account data is stored. */
+:root {
+  --connect-bg:#071426; --connect-deep:#030912; --connect-panel:#10243c;
+  --connect-input:#0a192b; --connect-border:#365b7d; --connect-accent:#55b7ff;
+  --connect-button:#1768bd; --connect-button-light:#2788e6; --connect-heading:#b9d9ff;
+  --connect-glow:#168aff38; --connect-muted:#a9bdd2; color-scheme:dark;
+}
+:root[data-connect-theme="red"] {--connect-bg:#200d16;--connect-deep:#0d050c;--connect-panel:#351a24;--connect-input:#22101a;--connect-border:#854453;--connect-accent:#ff8b94;--connect-button:#90283b;--connect-button-light:#bc3c50;--connect-heading:#ffd2d5;--connect-glow:#ff46583d;--connect-muted:#e2bbc3}
+:root[data-connect-theme="orange"] {--connect-bg:#21140a;--connect-deep:#0f0905;--connect-panel:#352318;--connect-input:#24160f;--connect-border:#91613d;--connect-accent:#ffb167;--connect-button:#994918;--connect-button-light:#b45b24;--connect-heading:#ffdec1;--connect-glow:#ff902b38;--connect-muted:#e5c8ad}
+:root[data-connect-theme="gold"] {--connect-bg:#1b1609;--connect-deep:#090805;--connect-panel:#2c2617;--connect-input:#201c10;--connect-border:#826b36;--connect-accent:#f9d375;--connect-button:#80601a;--connect-button-light:#987323;--connect-heading:#f9e4ac;--connect-glow:#ffd55b36;--connect-muted:#d8c9a2}
+:root[data-connect-theme="green"] {--connect-bg:#081d17;--connect-deep:#040d0b;--connect-panel:#123327;--connect-input:#0a241c;--connect-border:#387961;--connect-accent:#65e5ad;--connect-button:#197354;--connect-button-light:#268768;--connect-heading:#b5f6d8;--connect-glow:#22e5a036;--connect-muted:#b6d9ca}
+:root[data-connect-theme="purple"] {--connect-bg:#171126;--connect-deep:#080511;--connect-panel:#2a1e40;--connect-input:#1c142e;--connect-border:#70589b;--connect-accent:#c8abff;--connect-button:#6845a6;--connect-button-light:#8356bc;--connect-heading:#e5d6ff;--connect-glow:#a365ff37;--connect-muted:#d0c2e6}
+:root[data-connect-theme="pink"] {--connect-bg:#210f20;--connect-deep:#100510;--connect-panel:#381b36;--connect-input:#281327;--connect-border:#97528d;--connect-accent:#ff9cdb;--connect-button:#91366e;--connect-button-light:#af4388;--connect-heading:#ffd2ed;--connect-glow:#f053bb36;--connect-muted:#e8c0de}
+:root[data-connect-theme="platinum"] {--connect-bg:#191d23;--connect-deep:#090b0f;--connect-panel:#292f39;--connect-input:#1b2028;--connect-border:#737e8d;--connect-accent:#d4e1f0;--connect-button:#4e6177;--connect-button-light:#5e728b;--connect-heading:#e6edf7;--connect-glow:#c4d7ec30;--connect-muted:#c1c9d5}
+:root[data-connect-theme="blue"] {--connect-bg:#071426;--connect-deep:#030912;--connect-panel:#10243c;--connect-input:#0a192b;--connect-border:#365b7d;--connect-accent:#55b7ff;--connect-button:#1768bd;--connect-button-light:#2788e6;--connect-heading:#b9d9ff;--connect-glow:#168aff38;--connect-muted:#a9bdd2}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home){background:var(--connect-bg)!important;color:#f4f7fa}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) nav{background:var(--connect-bg)}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) header{background:linear-gradient(145deg,var(--connect-deep),var(--connect-panel))}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) :is(.card,section,dialog):not(.golden-link){background:var(--connect-panel);border-color:var(--connect-border)}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) :is(h1,h2,h3,a,summary){color:var(--connect-heading)}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) :is(input,select,textarea){background:var(--connect-input);border-color:var(--connect-border);color:#fff}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) :is(button,.home,.button):not(.secondary){background:linear-gradient(135deg,var(--connect-button),var(--connect-button-light));color:#fff}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) .secondary{background:var(--connect-panel);border:1px solid var(--connect-border)}
+:root[data-connect-theme]:not([data-connect-theme="blue"]) body:not(.connect-home) footer{color:var(--connect-muted)}
