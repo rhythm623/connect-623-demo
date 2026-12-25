@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<link rel="apple-touch-icon" href="./connect-icon.png">
+<link rel="icon" href="./connect-icon.png">
+<title>CONNECT 623 | Dance Studios</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+  line-height: 1.6;
+}
+header {
+  text-align: center;
+  padding: 30px 20px;
+}
+header img {
+  width: 100px;
+  border-radius: 22px;
+}
+h1, h2, h3 { color: #b9d8ff; }
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 16px;
+}
+.card {
+  background: #10243b;
+  border: 1px solid #365775;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+form label:has(+ input[required])::after,
+form label:has(+ select[required])::after,
+form label:has(+ input[data-connect-time-enhanced])::after {
+  content: " *";
+  color: #ff5555;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  border: 1px solid #52749a;
+  border-radius: 10px;
+  background: #09192b;
+  color: white;
+  font-size: 16px;
+}
+button, .home {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#1565b8,#3288e5);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.secondary { background: #29435e; }
+.notice {
+  color: #ffd580;
+  font-size: 14px;
+}
+.status {
+  padding: 12px;
+  border-radius: 10px;
+  background: #173c32;
+  color: #b8f5d2;
+}
+nav {
+  position: static;
+  top: 0;
+  background: #071426;
+  padding: 8px 16px;
+  z-index: 10;
+}
+nav .home { margin: 0; }
+footer {
+  text-align: center;
+  color: #aabed4;
+  padding: 25px;
+  font-size: 13px;
+}
+[hidden] { display: none !important; }
+.message-feed {max-height:360px;overflow:auto;display:grid;gap:10px;margin:12px 0;padding:8px;background:#09192b;border-radius:10px;}
+.group-message,.group-system {padding:10px;border-radius:9px;overflow-wrap:anywhere;white-space:pre-wrap;}
+.group-message {background:#193654;border:1px solid #42678b;}
+.group-system {background:#123229;color:#b8f5d2;border:1px solid #438c65;}
+.group-message p,.group-system p {margin:4px 0;}
+.group-message small,.group-system small {color:#b3cde4;}
+.golden-link {background:linear-gradient(148deg,#182a3b,#30271a);border-color:#b29143;}
+.golden-link h2 {color:#F1CD73;}
+.reward-meter {background:#10243b;border:1px solid #8f7941;border-radius:12px;padding:12px;margin-bottom:12px;}
+.reward-meter h3,.reward-meter p {margin:4px 0;}
+.reward-meter strong {font-size:20px;}
+.reward-meter progress {width:100%;height:15px;accent-color:#d4af37;}
+.reward-ladder p {margin:5px 0;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="home" href="./index.html">Home Menu</a>
+</nav>
+
+<header>
+  <img src="./connect-icon.png" alt="CONNECT 623">
+  <h1>CONNECT 623</h1>
+  <h2>Dance Studio Entrance</h2>
+  <p>Stronger Together. Connected Through Dance.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <strong>Development Preview</strong>
+  <p class="notice">
+    Use fictional test information only.
+    No real accounts, emails or bookings are created.
+    Saved demo profiles and requests remain in this browser only. Clearing website data may remove them. Do not enter sensitive information.
+  </p>
+</section>
+
+<section id="registration" class="card">
+  <h2>Studio Registration</h2>
+  <p>Create your demonstration studio profile.</p>
+
+  <form id="studioForm" autocomplete="off">
+    <label for="studioName">Dance Studio Name</label>
+    <input id="studioName" required placeholder="Demo Dance Studio">
+
+    <label for="contactName">Owner or Director</label>
+    <input id="contactName" required placeholder="Demo Director">
+
+    <label for="email">Studio Email</label>
+    <input id="email" type="email" required placeholder="studio@example.com">
+
+    <label for="city">City</label>
+    <input id="city" required>
+
+    <label for="state">State</label>
+    <input id="state" required>
+
+    <label for="zip">ZIP Code</label>
+    <input id="zip" inputmode="numeric" pattern="[0-9]{5}" required>
+
+    <button type="submit">Save Demo Studio Profile</button>
+    <a class="home" href="./index.html">Home Menu</a>
+  </form>
+</section>
+
+<section id="dashboard" hidden>
+  <div class="card">
+    <h2>Studio Dashboard</h2>
+    <h3 id="welcome"></h3>
+    <p id="profileDetails"></p>
+    <p class="status">Demo profile active</p>
+    <button id="editProfile">Edit Studio Profile</button>
+    <button class="secondary" onclick="Connect623Agreement.receipt('studio',saved.profile.contactName,saved.profile.email)">View Signed Demo Agreement</button>
+    <button id="requestButton">Request a Substitute</button>
+    <button id="viewRequests" class="secondary">My Substitute Requests</button>
+  </div>
+
+  <div id="goldenLinkDashboard" class="card golden-link"></div>
+  <div class="card">
+    <h2>Coverage System</h2>
+    <p>Our three-substitute coverage system (development simulation):</p>
+    <p>1. Primary Substitute</p>
+    <p>2. First Backup</p>
+    <p>3. Second Backup</p>
+    <p class="notice">
+      Matching, individual acceptance, emergency handoffs
+      and studio approval are not active yet.
+    </p>
+  </div>
+  <a class="home" href="./index.html">Home Menu</a>
+</section>
+
+<section id="requestSection" class="card" hidden>
+  <h2>Request a Substitute</h2>
+
+  <form id="requestForm" autocomplete="off">
+
+    <label for="genre">Dance Genre</label>
+    <select id="genre" required>
+      <option value="">Select Genre</option>
+      <option>Ballet</option>
+      <option>Jazz</option>
+      <option>Tap</option>
+      <option>Hip Hop</option>
+      <option>Contemporary</option>
+      <option>Lyrical</option>
+      <option>Musical Theater</option>
+      <option>Acro</option>
+      <option>Other</option>
+    </select>
+
+    <label for="date">Class Date</label>
+    <input id="date" type="date" required>
+
+    <label for="start">Start Time</label>
+    <input id="start" type="time" required>
+
+    <label for="end">End Time</label>
+    <input id="end" type="time" required>
+
+    <label for="level">Class Level</label>
+    <select id="level" required>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+      <option>Mixed Level</option>
+    </select>
+
+    <label for="pay">Proposed Total Pay ($)</label>
+    <input id="pay" type="number" min="0" step="0.01" required>
+
+    <label style="display:flex;gap:10px;align-items:center"><input id="requestingTeacher" type="checkbox" style="width:20px;margin:0"> Include a fictional requesting teacher (teacher-originated demo)</label>
+  <label for="notes">Class Instructions</label>
+    <textarea id="notes" rows="4"
+      placeholder="General class instructions only. No student names or personal information."></textarea>
+
+    <button type="submit">Create Demo Request</button>
+    <button type="button" class="secondary" onclick="showDashboard()">Back to Dashboard</button>
+    <a class="home" href="./index.html">Home Menu</a>
+  </form>
+</section>
+
+<section id="requestsSection" class="card" hidden>
+  <h2>My Substitute Requests</h2>
+  <div id="requestSuccess" class="status" role="status" hidden>
+    <strong>Congratulations!</strong>
+    <p>Your substitute request was successfully created.</p>
+    <small>Demo request saved in this browser. Not yet published.</small>
+  </div>
+  <label for="requestSort">Sort by:</label>
+  <select id="requestSort">
+    <option value="newest">Newest Request First</option>
+    <option value="oldest">Oldest Request First</option>
+    <option value="earliest">Class Date - Earliest First</option>
+    <option value="latest">Class Date - Latest First</option>
+  </select>
+  <div id="requestList"></div>
+  <button class="secondary" onclick="showDashboard()">Back to Dashboard</button>
+  <a class="home" href="./index.html">Home Menu</a>
+</section>
+
+</main>
+
+<footer>
+  <p>CONNECT 623 — A Project 623 Initiative</p>
+  <p>Made with He[ART]. Built with Passion.</p>
+  <p>Development Preview v0.9.0 — Professional Conduct Development Preview</p>
+  <p>&copy; 2026 CONNECT 623</p>
+</footer>
+
+<script src="./professional-agreement.js"></script>
+<script src="./smart-matching.js"></script>
+<script src="./triple-coverage.js"></script>
+<script src="./group-messaging.js"></script>
+<script src="./booking-lifecycle.js"></script>
+<script src="./golden-link.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const storageKey = "connect623.studio.demo.v1";
+const profileFields = ["studioName", "contactName", "email", "city", "state", "zip"];
+let storageReadable = true;
+let lastStoredRaw = null;
+let saved = { profile: null, requests: [] };
+try {
+  const raw = localStorage.getItem(storageKey);
+  lastStoredRaw = raw;
+  if (raw !== null) {
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.requests) || (parsed.profile === null && parsed.requests.length) ||
+        (parsed.profile !== null && (!parsed.profile || !profileFields.every(k => typeof parsed.profile[k] === "string")))) {
+      throw new Error("Invalid saved studio data");
+    }
+    saved = parsed;
+  }
+} catch (error) {
+  storageReadable = false;
+  alert("Saved studio data could not be read. Existing data will not be overwritten.");
+}
+function persist(next) {
+  if (!storageReadable) {
+    alert("Storage is unavailable. Your changes were not saved.");
+    return false;
+  }
+  try {
+    if(localStorage.getItem(storageKey)!==lastStoredRaw){
+      alert("Saved demo data changed in another tab. Reload before saving.");return false;
+    }
+    const nextRaw=JSON.stringify(next);
+    localStorage.setItem(storageKey,nextRaw);
+    lastStoredRaw=nextRaw;
+    saved = next;
+    return true;
+  } catch (error) {
+    alert("Unable to save studio data on this device. Your changes were not saved.");
+    return false;
+  }
+}
+function restoreProfile() {
+  if (!saved.profile) return;
+  profileFields.forEach(k => { $(k).value = saved.profile[k]; });
+  $("welcome").textContent = "Welcome, " + saved.profile.studioName;
+  $("profileDetails").textContent = saved.profile.contactName + " | " +
+    saved.profile.city + ", " + saved.profile.state + " " + saved.profile.zip + " | " + saved.profile.email;
+}
+
+function showSection(id) {
+  if (!["registration","dashboard","requestSection","requestsSection"].includes(id))return;
+  if (id !== "registration" && (!saved.profile || !Connect623Agreement.require("studio", saved.profile.contactName, saved.profile.email, () => showSection(id)))) {
+    ["registration", "dashboard", "requestSection", "requestsSection"].forEach(section => { $(section).hidden = section !== "registration"; });
+    return;
+  }
+  ["registration", "dashboard", "requestSection",
+   "requestsSection"].forEach(section => {
+    $(section).hidden = section !== id;
+  });
+  if(id==="dashboard")renderGoldenLinkDashboard();
+  window.scrollTo(0, 0);
+}
+
+function showDashboard() {
+  $("requestSuccess").hidden = true;
+  showSection("dashboard");
+}
+
+$("studioForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const profile = Object.fromEntries(profileFields.map(k => [k, $(k).value.trim()]));
+  if (!profileFields.every(k => profile[k])) {
+    alert("Please complete all studio profile fields.");
+    return;
+  }
+  if(saved.profile&&saved.requests.length&&saved.profile.email.trim().toLowerCase()!==profile.email.trim().toLowerCase()){
+    alert("This browser has requests for the original demo studio. Use a separate browser profile for another fictional studio; existing records were not changed.");return;
+  }
+  if (!persist({ ...saved, profile })) return;
+  restoreProfile();
+
+  showDashboard();
+});
+
+$("editProfile").onclick = () => {
+  restoreProfile();
+  showSection("registration");
+};
+
+$("requestButton").onclick = () => {
+  $("date").min = localToday();
+  showSection("requestSection");
+};
+
+function localToday() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+$("date").min = localToday();
+
+$("requestForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!["genre", "date", "start", "end", "level", "pay"].every(id => $(id).value.trim() !== "") ||
+      !$("date").checkValidity() || !$("pay").checkValidity() ||
+      !Number.isFinite(Number($("pay").value)) || Number($("pay").value) < 0 ||
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test($("start").value) ||
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test($("end").value)) {
+    alert("Please complete all required fields with valid values.");
+    return;
+  }
+
+  if ($("date").value < localToday()) {
+    alert("Please select today or a future date.");
+    return;
+  }
+
+  if ($("end").value <= $("start").value) {
+    alert("End time must be after start time.");
+    return;
+  }
+
+  const id=Connect623GoldenLink.identity(saved.profile.email,saved.requests);
+  if(id.error){alert(id.error);return;}
+  const request = {
+    ...id.identity,
+    genre: $("genre").value,
+    studioCity: saved.profile.city,
+    studioState: saved.profile.state,
+    date: $("date").value,
+    start: $("start").value,
+    end: $("end").value,
+    level: $("level").value,
+    pay: Number($("pay").value).toFixed(2),
+    requestingTeacher: $("requestingTeacher").checked,
+    notes: $("notes").value
+  };
+  if (!persist({ ...saved, requests: [...saved.requests, request] })) return;
+
+  $("requestForm").reset();
+  showRequests();
+  $("requestSuccess").hidden = false;
+});
+
+function matchLocalTeacher(request,onLineup) {
+  const result=document.createElement("div");
+  function line(text){const p=document.createElement("p");p.textContent=text;result.append(p);}
+  line("Demo matches only — original eight fictional profiles, plus your saved local demo profile if eligible.");
+  line("Checks: genre, full class availability, blackout dates, approximate straight-line travel radius and estimated class pay. Actual travel, qualifications and acceptance are not confirmed.");
+  if (!request.studioCity||!request.studioState) line("Older request: using the current demo studio location.");
+  const matches=getDemoMatches(request,line);
+  line(matches.length+" eligible demo candidate(s).");
+  if(!matches.length)line("No eligible matches in the limited demo area. Review the schedule, location or proposed pay.");
+  matches.forEach(t=>{
+    const card=document.createElement("div");card.className="card";
+    const name=document.createElement("h3");name.textContent=t.name+(t.local?" (Local demo)":"");
+    const summary=document.createElement("p");summary.textContent=t.city+", "+t.state+" | "+t.distance.toFixed(1)+" straight-line miles | $"+Number(t.rate).toFixed(2)+"/hour | $"+t.estimatedTotal.toFixed(2)+" estimated class pay";
+    card.append(name,summary);result.append(card);
+  });
+  line("No real booking, message or studio approval has been created.");
+  if(onLineup&&matches.length){
+    const heading=document.createElement("h3");heading.textContent="Select Triple Coverage™ demo lineup";result.append(heading);
+    const selects=["Primary Substitute","First Backup","Second Backup"].map(role=>{
+      const label=document.createElement("label");label.textContent=role;
+      const select=document.createElement("select");select.setAttribute("aria-label",role);
+      const empty=document.createElement("option");empty.value="";empty.textContent="Not selected";select.append(empty);
+      matches.forEach(t=>{const option=document.createElement("option");option.value=String(t.id);option.textContent=t.name;select.append(option);});
+      label.append(select);result.append(label);return select;
+    });
+    const feedback=document.createElement("p");feedback.setAttribute("role","status");
+    const create=document.createElement("button");create.type="button";create.textContent="Start Demo Acceptance";
+    create.onclick=()=>{
+      const ids=selects.map(el=>el.value);
+      const fresh=getDemoMatches(request);
+      const prior=new Map(matches.map(t=>[String(t.id),t.name]));
+      if(ids.filter(Boolean).some(id=>!fresh.some(t=>String(t.id)===id&&t.name===prior.get(id)))){
+        feedback.textContent="A candidate changed. Refresh demo matches before selecting.";return;
+      }
+      const next=Connect623Coverage.create(ids,fresh,request.pay,request.demoCoverage||null);
+      if(next.error){feedback.textContent=next.error;return;}
+      if(!onLineup(next.state))feedback.textContent="Simulation was not saved. Refresh and try again.";
+    };
+    result.append(create,feedback);
+  }
+  return result;
+}
+
+function getDemoMatches(request,line=()=>{},recheckNonPay=false) {
+  const studio=request.studioCity&&request.studioState
+    ? {city:request.studioCity,state:request.studioState} : saved.profile;
+  const activeRequest=recheckNonPay?{...request,pay:undefined}:request.demoCoverage&&Connect623Coverage.valid(request.demoCoverage)
+    ? {...request,pay:(request.demoCoverage.offerCents/100).toFixed(2)} : request;
+  const candidates=[...Connect623Matching.demoTeachers];
+  try {
+    const profile=JSON.parse(localStorage.getItem("connect623_teacher_profile_v060")||"null");
+    const exceptions=JSON.parse(localStorage.getItem("connect623_smart_availability_v070")||"[]");
+    if(profile){
+      if(!Array.isArray(exceptions)||!Array.isArray(profile.weeklyAvailability))throw Error("invalid availability");
+      const candidate=Connect623Matching.localCandidate(profile,exceptions);
+      if(candidate){
+        const check=Connect623Matching.evaluate(activeRequest,studio,candidate);
+        // The local demo profile supersedes a same-named fixture, including blackouts.
+        const key=v=>String(v||"").replace(/\s*\(demo\)$/i,"").trim().toLowerCase();
+        for(let i=candidates.length-1;i>=0;i--)if(key(candidates[i].name)===key(candidate.name))candidates.splice(i,1);
+        if(check.match)candidates.push(candidate);
+        else line("Saved local demo profile not eligible: "+check.reason+".");
+      }
+    }
+  } catch(error){line("Local profile or availability could not be verified. Local and default candidates withheld to avoid bypassing a saved blackout.");return [];}
+  return Connect623Matching.find(activeRequest,studio,candidates);
+}
+
+const demoMessageActor=new WeakMap();
+
+function saveRequestPatch(request,patch,actor){
+  const index=saved.requests.indexOf(request);
+  if(index<0)return false;
+  try {
+    const current=JSON.parse(localStorage.getItem(storageKey)||"null");
+    if(JSON.stringify(current)!==JSON.stringify(saved)){alert("Saved requests changed in another tab. Reload before continuing.");return false;}
+  } catch(error){alert("Saved requests could not be verified.");return false;}
+  const next=saved.requests.slice();
+  next[index]={...request,...patch};
+  if(!persist({...saved,requests:next}))return false;
+  const member=actor||demoMessageActor.get(request);
+  if(member&&next[index].demoMessaging?.current?.allowed.includes(member))demoMessageActor.set(next[index],member);
+  showRequests();return true;
+}
+
+function saveCoverage(request,state) {
+  if(!Connect623Coverage.valid(state))return false;
+  if(request.demoBooking?.current?.phase==="completed"&&JSON.stringify(state)!==JSON.stringify(request.demoCoverage)){alert("Verified completed demo class cannot change coverage.");return false;}
+  const sync=Connect623Messaging.sync(request.demoMessaging??null,state,request.requestingTeacher===true);
+  if(sync.error){alert(sync.error);return false;}
+  const booking=Connect623Booking.sync(request.demoBooking??null,request,state);
+  if(booking.error){alert(booking.error);return false;}
+  return saveRequestPatch(request,{demoCoverage:state,demoMessaging:sync.state,demoBooking:booking.state});
+}
+
+function saveMessaging(request,state,actor){
+  if(!Connect623Messaging.valid(state))return false;
+  return saveRequestPatch(request,{demoMessaging:state},actor);
+}
+
+function groupPanel(request){
+  const group=request.demoMessaging;
+  const panel=document.createElement("section");panel.className="card";
+  function el(tag,text,parent=panel){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+  el("h3","Coverage Group Messaging");
+  el("p","Local demo only: the device owner can switch simulated roles. No real private communication, identity verification or delivery. Do not enter real student information or contact details.");
+  if(group&&!Connect623Messaging.valid(group)){el("p","Saved conversation is invalid; no changes made.");return panel;}
+  if(!Connect623Coverage.valid(request.demoCoverage)){el("p","Coverage cannot be verified.");return panel;}
+  if(!group?.current&&!["pending","reopened","cancelled"].includes(request.demoCoverage.phase)){
+    const init=el("button","Initialize Demo Group");init.type="button";
+    init.onclick=()=>{const r=Connect623Messaging.sync(group??null,request.demoCoverage,request.requestingTeacher===true);if(r.error)alert(r.error);else if(!saveMessaging(request,r.state,"studio"))alert("Group not saved.");};
+  }
+  function renderMessages(room,parent){
+    const feed=document.createElement("div");feed.className="message-feed";parent.append(feed);
+    room.messages.forEach(m=>{
+      const bubble=document.createElement("div");bubble.className=m.kind==="system"?"group-system":"group-message";feed.append(bubble);
+      if(m.kind==="system")el("strong","Coverage update",bubble);
+      else {
+        const member=room.members.find(t=>t.id===m.sender);
+        el("strong",member.role+" • "+member.name,bubble);
+      }
+      el("p",m.text,bubble);
+      const date=new Date(m.at);
+      el("small",date.toLocaleString(),bubble);
+    });
+  }
+  function renderArchive(parent,actor){
+    const archive=Connect623Messaging.archivesFor(group,actor);
+    if(archive.error||!archive.rooms.length)return;
+    const outer=document.createElement("details");parent.append(outer);
+    el("summary","Studio-only archived demo groups ("+archive.rooms.length+")",outer);
+    archive.rooms.forEach(room=>{
+      const box=document.createElement("details");outer.append(box);
+      el("summary","Group "+room.id+" — "+(room.phase==="cancelled"?"cancelled":"reposted"),box);
+      renderMessages(room,box);
+    });
+  }
+  if(!group?.current){
+    el("p",request.demoCoverage.phase==="pending"?"Group opens automatically after final studio approval.":"No active conversation.");
+    if(group)renderArchive(panel,"studio");
+    return panel;
+  }
+  // Ensure the room is still synchronized with the current coverage state before displaying it.
+  const check=Connect623Messaging.sync(group,request.demoCoverage,request.requestingTeacher===true);
+  if(check.error||JSON.stringify(check.state)!==JSON.stringify(group)){el("p","Conversation is not synchronized; reload or resolve coverage before posting.");return panel;}
+  const room=group.current;
+  const label=el("label","Simulate viewing as");
+  const selector=document.createElement("select");selector.setAttribute("aria-label","Simulate group member");label.append(selector);
+  room.members.filter(m=>room.allowed.includes(m.id)).forEach(m=>{const option=document.createElement("option");option.value=m.id;option.textContent=m.role+" — "+m.name;selector.append(option);});
+  selector.value=room.allowed.includes(demoMessageActor.get(request))?demoMessageActor.get(request):"studio";
+  const body=document.createElement("div");panel.append(body);
+  function render(){
+    body.replaceChildren();
+    const actor=selector.value,view=Connect623Messaging.view(group,actor,room.id);
+    if(view.error){el("p",view.error,body);return;}
+    demoMessageActor.set(request,actor);
+    el("p",view.room.allowed.length+" current simulated member(s). Withdrawn substitutes cannot view or post through this demo.",body);
+    const roster=document.createElement("ul");body.append(roster);
+    view.room.members.filter(m=>view.room.allowed.includes(m.id)).forEach(m=>el("li",m.role+" — "+m.name+(m.id===room.active?" (Active)":""),roster));
+    renderMessages(view.room,body);
+    const label=el("label","New fictional message",body);
+    const input=document.createElement("textarea");input.rows=3;input.maxLength=500;input.placeholder="Demo class instructions or coverage coordination";label.append(input);
+    const feedback=el("p","",body);feedback.setAttribute("role","status");
+    const send=el("button","Post Demo Message",body);send.type="button";
+    send.onclick=()=>{
+      const result=Connect623Messaging.post(group,{sender:actor,roomId:room.id,expectedCount:view.room.messages.length,text:input.value});
+      if(result.error){feedback.textContent=result.error;return;}
+      if(!saveMessaging(request,result.state,actor))feedback.textContent="Message was not saved. Refresh and try again.";
+    };
+    renderArchive(body,actor);
+  }
+  selector.onchange=render;render();
+  return panel;
+}
+
+function saveBooking(request,state){
+  if(!Connect623Booking.valid(state))return false;
+  if(state.current?.phase!=="completed")return saveRequestPatch(request,{demoBooking:state});
+  if(request.demoBooking?.current?.phase==="completed")return false;
+  const key=Connect623GoldenLink.studioKey(saved.profile?.email);
+  let identity={demoRequestId:request.demoRequestId,demoStudioKey:request.demoStudioKey};
+  if(identity.demoRequestId===undefined&&identity.demoStudioKey===undefined){
+    const result=Connect623GoldenLink.identity(key,saved.requests);
+    if(result.error){alert(result.error);return false;}
+    identity=result.identity;
+  }
+  if(identity.demoStudioKey!==key){alert("Open the original demo studio profile before verifying completion.");return false;}
+  if(saved.requests.some(r=>r!==request&&r.demoRequestId===identity.demoRequestId)){alert("Duplicate demo request identity; completion recognition withheld.");return false;}
+  const result=Connect623GoldenLink.award({...request,...identity},state);
+  if(result.error){alert(result.error);return false;}
+  // One atomic local write for the verified receipt and both nonmonetary links.
+  return saveRequestPatch(request,{...identity,demoBooking:state,demoGoldenLink:result.award});
+}
+
+function goldenLinkPanel(summary){
+  const panel=document.createElement("div");
+  function el(tag,text,parent=panel){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+  el("h2","Golden Link Rewards™");
+  el("p","Every Link Makes Us Stronger.");
+  el("p","Fictional, nonmonetary recognition: one link each for the studio and active substitute after a newly studio-verified demo class. Not real attendance or reputation.");
+  function meter(label,data,parent){
+    const box=document.createElement("div");box.className="reward-meter";parent.append(box);
+    el("h3",label,box);
+    const tier=el("strong",data.current,box);tier.style.color=data.color;
+    el("p",data.count+" demo link"+(data.count===1?"":"s"),box);
+    const bar=document.createElement("progress");bar.max=100;bar.value=data.percent;bar.setAttribute("aria-label",label+" progress to next link");box.append(bar);
+    el("p",data.next?data.remaining+" more to "+data.next:"Highest demo tier reached",box);
+  }
+  meter("Studio recognition",summary.studio,panel);
+  el("h3","Teacher recognition in this studio demo");
+  if(!summary.teachers.length)el("p","No new verified demo class completions yet.");
+  summary.teachers.forEach(t=>meter(t.name,t,panel));
+  const ladder=document.createElement("div");ladder.className="reward-ladder";panel.append(ladder);
+  el("h3","Proposed advancement levels",ladder);
+  Connect623GoldenLink.tiers.forEach(t=>{const line=el("p",t.name+" — "+t.threshold+" link"+(t.threshold===1?"":"s"),ladder);line.style.color=t.color;});
+  if(summary.withheld)el("p",summary.withheld+" invalid or conflicting recognition record(s) withheld.");
+  el("p","Thresholds are a development proposal. Real rewards, punctuality, feedback, professionalism bonuses and cross-account totals are not enabled.");
+  return panel;
+}
+
+function renderGoldenLinkDashboard(){
+  const target=$("goldenLinkDashboard");
+  if(target)target.replaceChildren(goldenLinkPanel(Connect623GoldenLink.summary(saved.requests,saved.profile?.email)));
+}
+
+function bookingPanel(request){
+  const state=request.demoBooking,coverage=request.demoCoverage;
+  const panel=document.createElement("section");panel.className="card";
+  function el(tag,text,parent=panel){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+  el("h3","Booking & Class Completion");
+  el("p","Local simulation only. Timestamps record demo actions, not verified attendance or physical location. No actual booking, payment or redeemable reward is created.");
+  if(!Connect623Coverage.valid(coverage)||(state&&!Connect623Booking.valid(state))){el("p","Saved booking or coverage cannot be verified. No changes made.");return panel;}
+  if(coverage.version===1){el("p","Legacy simulation has no negotiated pay record. A new negotiated lineup is required for this booking preview.");return panel;}
+  if(!state?.current&&coverage.phase==="confirmed"){
+    const init=el("button","Initialize Demo Booking");init.type="button";
+    init.onclick=()=>{const result=Connect623Booking.sync(state??null,request,coverage);if(result.error)alert(result.error);else if(!saveBooking(request,result.state))alert("Booking not saved.");};
+  }
+  function archive(){
+    if(!state?.archive.length)return;
+    const history=document.createElement("details");panel.append(history);el("summary","Prior booking attempts ("+state.archive.length+")",history);
+    state.archive.forEach(r=>{const box=document.createElement("div");box.className="card";history.append(box);el("h4","Demo receipt "+r.id+" — "+r.phase,box);el("p",r.assignee.role+" • "+r.assignee.name,box);r.events.forEach(e=>el("p",e.label+" • "+new Date(e.at).toLocaleString(),box));});
+  }
+  if(!state?.current){el("p","No current simulated booking. Studio approval and mutual pay agreement are required.");if(state?.reviewLock)el("p","Prior class activity was interrupted; manual review required.");archive();return panel;}
+  const check=Connect623Booking.sync(state,request,coverage);
+  if(check.error||JSON.stringify(check.state)!==JSON.stringify(state)){el("p","Booking and coverage are not synchronized; no action available.");return panel;}
+  const r=state.current;
+  const labels={confirmed:"Booking Confirmed",checked_in:"Substitute Checked In",in_progress:"Class In Progress",submitted:"Completion Submitted — Studio Review",completed:"Class Completion Verified",review_required:"Manual Review Required",incomplete:"Closed as Incomplete"};
+  el("h4",labels[r.phase]);
+  el("p","Demo booking receipt "+r.id+" | "+r.schedule.date+" | "+Connect623Time.formatTime(r.schedule.start)+" – "+Connect623Time.formatTime(r.schedule.end));
+  el("p",r.schedule.genre+(r.schedule.level?" • "+r.schedule.level:"")+(r.schedule.city?" • "+r.schedule.city+", "+r.schedule.state:""));
+  el("p",r.assignee.role+" — "+r.assignee.name);
+  el("p","Agreed total class pay: $"+(r.assignee.agreedCents/100).toFixed(2)+" (no payment processed)");
+  if(r.note)el("p","Fictional class recap: "+r.note);
+  if(r.phase==="completed"){
+    if(Connect623GoldenLink.verified(request)){
+      el("p","Golden Link recognition earned: 1 demo link for the studio and 1 for "+r.assignee.name+".");
+      const view=el("button","View Golden Link Rewards");view.type="button";view.onclick=()=>showDashboard();
+    }else el("p",request.demoGoldenLink?"Recognition record could not be verified; credit withheld.":"No Golden Link recorded for this receipt. Earlier completions are not awarded retroactively.");
+  }
+  const feedback=document.createElement("p");feedback.setAttribute("role","status");
+  const actor="substitute:"+r.assignee.id;
+  function action(label,type,who,note){
+    const b=el("button",label);b.type="button";
+    b.onclick=()=>{
+      const result=Connect623Booking.transition(state,{type,actor:who,bookingId:r.id,expectedCount:r.events.length,...(note?{note:note.value}:{})},request,coverage);
+      if(result.error){feedback.textContent=result.error;return;}
+      if(!saveBooking(request,result.state))feedback.textContent="Booking action was not saved. Refresh and try again.";
+    };
+  }
+  if(r.phase==="confirmed")action("Simulate Substitute Check-In","checkIn",actor);
+  if(r.phase==="checked_in")action("Simulate Class Start","start",actor);
+  if(r.phase==="in_progress"){
+    const label=el("label","Optional fictional class recap");
+    const note=document.createElement("textarea");note.maxLength=300;note.rows=3;note.placeholder="No real student names or details";label.append(note);
+    action("Simulate Submit Class Completion","submit",actor,note);
+    action("Simulate Studio Flag for Review","flag","studio");
+  }
+  if(r.phase==="submitted"){
+    action("Simulate Studio Verify Completion","verify","studio");
+    action("Simulate Studio Flag for Review","flag","studio");
+  }
+  if(r.phase==="review_required"){
+    el("p","Class activity needs manual review. No automatic restart, full-class completion, split-pay calculation or reward is recorded.");
+    action("Simulate Close as Incomplete","closeIncomplete","studio");
+  }
+  const history=document.createElement("details");panel.append(history);el("summary","Booking activity history",history);
+  r.events.forEach(e=>el("p",e.label+" • "+new Date(e.at).toLocaleString(),history));
+  panel.append(feedback);archive();return panel;
+}
+
+function coveragePanel(request){
+  const s=request.demoCoverage;
+  const panel=document.createElement("div");panel.className="card";
+  function el(tag,text,parent=panel){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+  const title=el("h3","Triple Coverage™ simulation");
+  el("p","Fictional role actions only. This preview does not contact teachers, confirm real bookings or send notifications.");
+  if(!Connect623Coverage.valid(s)){el("p","Saved simulation is invalid; no changes will be made.");return panel;}
+  const phaseLabel={pending:"Awaiting pay agreements, individual acceptance and studio approval",confirmed:"Demo coverage confirmed",exhausted:"Coverage exhausted — emergency action available",emergency:"Emergency — studio decision required",reopened:"Emergency opportunity repost simulated — select a new lineup",cancelled:"Demo class cancellation recorded"};
+  el("h4",phaseLabel[s.phase]);
+  el("p","Starting proposed total class pay: $"+(s.offerCents/100).toFixed(2));
+  if(s.version===2)el("p","Rates are per substitute if called to teach, not a payment for every standby. Standby compensation is not defined or simulated.");
+  else el("p","Legacy coverage simulation: no negotiated rate was recorded. Select a new lineup to simulate pay negotiation if the request is still pending.");
+  const feedback=document.createElement("p");feedback.setAttribute("role","status");
+  function action(label,command,parent=panel){
+    const b=el("button",label,parent);b.type="button";
+    b.onclick=()=>{
+      const payload=typeof command==="function"?command():command;
+      const fresh=payload.type==="approve"?getDemoMatches(request,()=>{},s.version===2):[];
+      const next=Connect623Coverage.transition(s,payload,fresh);
+      if(next.error){feedback.textContent=next.error;return;}
+      if(!saveCoverage(request,next.state))feedback.textContent="Simulation could not be saved. Refresh and try again.";
+    };
+    return b;
+  }
+  s.lineup.forEach((t,i)=>{
+    const row=document.createElement("div");row.className="card";panel.append(row);
+    el("h4",t.role,row);el("p",t.name,row);
+    const status=s.phase==="confirmed"&&t.status==="accepted"?(i===s.active?"Active demo substitute":"Confirmed standby"):t.status.charAt(0).toUpperCase()+t.status.slice(1);
+    el("p",status,row);
+    if(s.version===2){
+      const term=t.term,amount="$"+(term.amountCents/100).toFixed(2);
+      el("p",term.status==="agreed"?"Mutual pay agreement: "+amount+" total class pay":term.status==="declined"?"Negotiation declined":(term.proposer==="studio"?"Studio offer: ":"Teacher counteroffer: ")+amount+" total class pay",row);
+      el("p","Offer revision "+term.revision,row);
+    }
+    if(s.phase==="pending"&&t.status==="pending"){
+      if(s.version===1){
+        action("Simulate acceptance",{type:"respond",id:t.id,response:"accepted"},row);
+        action("Simulate decline",{type:"respond",id:t.id,response:"declined"},row);
+      }else{
+        const term=t.term,revision=term.revision;
+        const respond=response=>({type:"respond",id:t.id,response,expectedRevision:revision});
+        if(term.status==="open"){
+          const label=el("label","Counteroffer total class pay ($)",row);
+          const input=document.createElement("input");input.type="number";input.min="0";input.max="1000000";input.step="0.01";input.value=(term.amountCents/100).toFixed(2);label.append(input);
+          if(term.proposer==="studio"){
+            action("Simulate teacher accepts rate & role",respond("accepted"),row);
+            action("Simulate teacher counteroffer",()=>({type:"counter",actor:"teacher",id:t.id,pay:input.value,expectedRevision:revision}),row);
+            action("Simulate teacher declines",respond("declined"),row);
+          }else{
+            action("Simulate studio accepts counteroffer",{type:"studioOfferResponse",id:t.id,response:"accepted",expectedRevision:revision},row);
+            action("Simulate studio counteroffer",()=>({type:"counter",actor:"studio",id:t.id,pay:input.value,expectedRevision:revision}),row);
+            action("Simulate studio declines counteroffer",{type:"studioOfferResponse",id:t.id,response:"declined",expectedRevision:revision},row);
+          }
+        }else if(term.status==="agreed"){
+          action("Simulate teacher confirms role at agreed rate",respond("accepted"),row);
+          action("Simulate teacher declines role",respond("declined"),row);
+        }
+      }
+    }
+    if(s.phase==="confirmed"&&t.status==="accepted"&&request.demoBooking?.current?.phase!=="completed")action("Simulate becoming unavailable",{type:"withdraw",id:t.id},row);
+    if(s.phase==="exhausted"&&i===s.lastActive)action("Trigger Demo Emergency",{type:"emergency",id:t.id},row);
+  });
+  if(s.phase==="pending"){
+    const approval=action("Simulate Studio Final Approval",{type:"approve"});
+    approval.disabled=!s.lineup.every(t=>t.status==="accepted"&&(s.version===1||t.term.status==="agreed"));
+    if(s.lineup.some(t=>t.status==="declined"))el("p","A candidate declined. Find demo matches and create a replacement lineup; all selected roles must accept again.");
+  }
+  if(s.phase==="emergency"){
+    el("h4","Studio: what would you like to do?");
+    const label=el("label","Proposed total pay for emergency repost ($)");
+    const pay=document.createElement("input");pay.type="number";pay.min=(s.offerCents/100).toFixed(2);pay.step="0.01";pay.value=pay.min;label.append(pay);
+    action("Simulate Emergency Opportunity Blast",()=>({type:"reopen",pay:pay.value}));
+    action("Simulate Cancel Class",{type:"cancel"});
+    el("p","Your studio would notify families if the class is cancelled. No real alert is sent in this demo.");
+  }
+  const history=document.createElement("details");panel.append(history);
+  el("summary","Simulation history",history);
+  const list=document.createElement("ol");history.append(list);
+  s.history.forEach(event=>el("li",event,list));
+  panel.append(feedback);return panel;
+}
+
+function showRequests() {
+  const list = $("requestList");
+  list.replaceChildren();
+
+  if (!saved.requests.length) {
+    list.textContent = "No demo requests yet.";
+  }
+
+  const sortedRequests = [...saved.requests];
+  const sort = $("requestSort").value;
+  const classKey = request => `${request.date}T${request.start}`;
+  if (sort === "newest") sortedRequests.reverse();
+  if (sort === "earliest") sortedRequests.sort((a, b) => classKey(a).localeCompare(classKey(b)));
+  if (sort === "latest") sortedRequests.sort((a, b) => classKey(b).localeCompare(classKey(a)));
+  sortedRequests.forEach(request => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = request.genre;
+
+    const details = document.createElement("p");
+    details.textContent =
+      request.date + " | " +
+      Connect623Time.formatTime(request.start) + " - " +
+Connect623Time.formatTime(request.end) +
+      " | " + request.level +
+      " | $" + request.pay;
+    const minutes = Connect623Time.duration(
+      request.start, request.end
+    );
+
+    if (minutes !== null && minutes > 0) {
+      details.textContent += " | Duration: " +
+        Math.floor(minutes / 60) + " hr " +
+        (minutes % 60) + " min";
+    }
+
+    const notes = document.createElement("p");
+    notes.textContent = request.notes;
+
+    const status = document.createElement("p");
+    status.className = "notice";
+    status.textContent = request.demoCoverage ? "Demo coverage simulation — not published" : "Demo draft — not published";
+
+    const matchButton = document.createElement("button");
+    matchButton.type = "button";
+    matchButton.textContent = "Find Demo Matches";
+    const matchArea = document.createElement("div");
+    matchArea.setAttribute("aria-live", "polite");
+    const canSelect=!request.demoCoverage||(Connect623Coverage.valid(request.demoCoverage)&&["pending","reopened"].includes(request.demoCoverage.phase));
+    matchButton.onclick = () => matchArea.replaceChildren(matchLocalTeacher(request,canSelect?state=>saveCoverage(request,state):null));
+    if(!canSelect)matchButton.hidden=true;
+    card.append(title, details, notes, status, matchButton, matchArea);
+    if(request.demoCoverage)card.append(coveragePanel(request),bookingPanel(request),groupPanel(request));
+    list.appendChild(card);
+  });
+
+  showSection("requestsSection");
+}
+
+$("requestSort").onchange = showRequests;
+$("viewRequests").onclick = () => {
+  $("requestSuccess").hidden = true;
+  showRequests();
+};
+if (saved.profile) {
+  restoreProfile();
+  showDashboard();
+}
+</script>
+<script src="./time-controls.js"></script>
+<script>
+  Connect623Time.enhanceAll();
+</script>
+</body>
+</html>

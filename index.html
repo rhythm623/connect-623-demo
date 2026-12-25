@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="apple-touch-icon" href="./connect-icon.png">
+<link rel="icon" href="./connect-icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CONNECT 623">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>CONNECT 623</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: #ffffff;
+}
+header {
+  text-align: center;
+  padding: 45px 20px 25px;
+  background: linear-gradient(145deg,#071426,#123c70);
+}
+.logo {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #dce5ef;
+}
+.logo span { color: #55aaff; }
+.tagline {
+  color: #b7d7ff;
+  line-height: 1.6;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+.hero {
+  text-align: center;
+  padding: 25px 5px;
+}
+.hero h1 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+p { line-height: 1.7; }
+.card {
+  background: #10243c;
+  border: 1px solid #345779;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 16px 0;
+}
+.card h2 {
+  color: #b9d9ff;
+  margin-top: 0;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#1768bd,#3188e8);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.notice {
+  color: #b7c9dc;
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #aebfd2;
+  font-size: 13px;
+}
+dialog {
+  background: #10243c;
+  color: white;
+  border: 1px solid #55aaff;
+  border-radius: 16px;
+  padding: 25px;
+  width: 90%;
+  max-width: 450px;
+}
+dialog::backdrop {
+  background: rgba(0,0,0,.8);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CONNECT <span>623</span></div>
+  <p class="tagline">
+    Connecting People. Creating Opportunities.<br>
+    Making a Positive Impact.
+  </p>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Stronger Together.<br>Connected Through Dance.</h1>
+    <p>
+      Bringing dance studios and dance educators
+      together to create reliable substitute teaching
+      opportunities and stronger dance communities.
+    </p>
+    <p class="notice">
+      Public demonstration only — use fictional information. No real accounts, bookings, payments or messages are enabled.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Private Registration (Development)</h2>
+    <p class="notice">Email verification and private profiles are being prepared; real registration is not yet enabled.</p>
+    <button onclick="window.location.href='./registration.html'">Open Registration Preview</button>
+  </section>
+
+  <section class="card"><h2>Member Beta Preview</h2><p class="notice">Invitation-only account experience. Real sign-in is disabled.</p><button onclick="window.location.href='./member-beta.html'">Open Member Beta Preview</button></section>
+  <section class="card">
+    <h2>Dance Studios</h2>
+    <p>
+      Find qualified substitute dance teachers
+      and keep your classes moving.
+    </p>
+    <button onclick="window.location.href='./studio.html'">
+      Dance Studio Entrance
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Dance Teachers</h2>
+    <p>
+      Discover substitute teaching opportunities
+      or find coverage for your own classes.
+    </p>
+    <button onclick="window.location.href='./teacher.html'">
+      Dance Teacher Entrance
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Subbing Opportunities</h2>
+    <p>
+      A dedicated space for substitute teaching
+      opportunities within the dance community.
+    </p>
+    <button onclick="showInfo('opportunities')">
+      View Opportunities
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>The Making of CONNECT 623</h2>
+    <p>
+      Follow our journey from an idea to a platform
+      built to make a positive difference.
+    </p>
+    <button onclick="showInfo('making')">
+      Behind the Scenes
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Our Purpose</h2>
+    <p>
+      To make a positive impact in people's lives
+      by connecting dance educators and studios,
+      creating meaningful opportunities, reducing
+      stress, and strengthening our dance community.
+    </p>
+  </section>
+</main>
+
+<dialog id="panel">
+  <h2 id="panelTitle"></h2>
+  <p id="panelText"></p>
+  <button onclick="document.getElementById('panel').close()">
+    Back to Home
+  </button>
+</dialog>
+
+<footer>
+  <p>CONNECT 623 — A Project 623 Initiative</p>
+  <p>Made with He[ART]. Built with Passion.</p>
+  <p>Development Preview v0.9.0 — Professional Conduct Development Preview</p>
+  <p>&copy; 2026 CONNECT 623</p>
+</footer>
+
+<script>
+const sections = {
+  studio: [
+    "Dance Studio Entrance",
+    "Studio registration and substitute requests are currently under development."
+  ],
+  teacher: [
+    "Dance Teacher Entrance",
+    "Teacher profiles, availability, and substitute opportunities are currently under development."
+  ],
+  opportunities: [
+    "Subbing Opportunities",
+    "The opportunities board is under development. No live bookings are available yet."
+  ],
+  making: [
+    "The Making of CONNECT 623",
+    "Our journey began November 28, 2026. Follow our development milestones, challenges, accomplishments, and investment as we build CONNECT 623."
+  ]
+};
+
+function showInfo(key) {
+  document.getElementById("panelTitle").textContent =
+    sections[key][0];
+  document.getElementById("panelText").textContent =
+    sections[key][1];
+  document.getElementById("panel").showModal();
+}
+</script>
+
+</body>
+</html>

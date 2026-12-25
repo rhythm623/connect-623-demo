@@ -1,0 +1,991 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<link rel="apple-touch-icon" href="./connect-icon.png">
+<link rel="icon" href="./connect-icon.png">
+<title>CONNECT 623 — Dance Teacher Edition</title>
+<style>
+form label:has(+ input[required])::after,
+form label:has(+ select[required])::after,
+form label:has(+ textarea[required])::after,
+form label:has(+ input[data-connect-time-enhanced])::after {
+  content: " *";
+  color: #ff5555;
+  font-weight: bold;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1424;
+  color: #f1f5ff;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 16px;
+}
+nav {
+  position: static;
+  top: 0;
+  background: #0b1424;
+  padding: 12px 0;
+  z-index: 10;
+}
+header {
+  text-align: center;
+  padding: 24px 0 40px;
+}
+header img {
+  width: 110px;
+  border-radius: 22px;
+}
+h1, h2, h3 { color: #bdd7ff; }
+h1 { font-size: 32px; }
+.card {
+  background: #142237;
+  border: 1px solid #3d5875;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 16px;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #607c9c;
+  border-radius: 12px;
+  background: #0d192a;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+}
+textarea { min-height: 100px; }
+button, .button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg,#2d5eaa,#4786dc);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.secondary { background: #2b4059; }
+.warning { color: #ffda83; }
+.success {
+  background: #1d392e;
+  color: #c0f3d7;
+  padding: 12px;
+  border-radius: 10px;
+}
+[hidden] { display: none !important; }
+footer {
+  text-align: center;
+  color: #aabbd0;
+  padding: 40px 0;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<a class="button" href="./index.html">Home Menu</a>
+</nav>
+
+<header>
+<img src="./connect-icon.png" alt="CONNECT 623">
+<h1>CONNECT 623</h1>
+<h2>Dance Teacher Entrance</h2>
+<p>Stronger Together. Connected Through Dance.</p>
+</header>
+
+<section class="card">
+<strong>Development Preview</strong>
+<p class="warning">
+Use fictional test information only.
+No real accounts, emails or bookings are created.
+Information resets when this page is reloaded.
+</p>
+</section>
+
+<section id="registration" class="card screen">
+<h2>Teacher Registration</h2>
+<p>Create your demonstration teacher profile.</p>
+
+<form id="teacherForm">
+<label for="teacherName">Teacher Name</label>
+<input id="teacherName" required placeholder="Demo Teacher">
+
+<label for="email">Email Address</label>
+<input id="email" type="email" required placeholder="teacher@example.com">
+
+<label for="city">City</label>
+<input id="city" required>
+
+<label for="state">State</label>
+<input id="state" required>
+
+<label for="zip">ZIP Code</label>
+<input id="zip" inputmode="numeric" pattern="[0-9]{5}" required>
+
+<label for="genres">Dance Genres</label>
+<input id="genres" required placeholder="Hip Hop, Jazz, Contemporary">
+
+<label for="experience">Years of Teaching Experience</label>
+<input id="experience" type="number" min="0" max="80" required>
+
+<label for="rate">Preferred Hourly Rate ($)</label>
+<input id="rate" type="number" min="0" step="0.01" required>
+
+<label for="radius">Travel Radius (Miles)</label>
+<input id="radius" type="number" min="0" required>
+
+<label for="availability">General Availability</label>
+<textarea id="availability" placeholder="Days and times available"></textarea>
+
+<button type="submit">Save Demo Teacher Profile</button>
+</form>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<section id="dashboard" class="card screen" hidden>
+<h2>Teacher Dashboard</h2>
+<h3 id="welcome"></h3>
+<p id="profileSummary"></p>
+<p class="success">Demo profile active</p>
+
+<button onclick="show('registration')">Edit Teacher Profile</button>
+<button class="secondary" onclick="Connect623Agreement.receipt('teacher', value('teacherName'), value('email'))">View Signed Demo Agreement</button>
+<button onclick="renderStudios();show('studios')">My Studios</button>
+<button onclick="openRequest()">Request a Substitute</button>
+<button onclick="renderRequests();show('requests')">My Substitute Requests</button>
+<button onclick="show('opportunities')">Find Subbing Opportunities</button>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<section id="studios" class="card screen" hidden>
+<h2>My Studios</h2>
+<p>Add the dance studios where you teach.</p>
+<div id="studioList"></div>
+
+<form id="studioForm">
+<label for="studioName">Dance Studio Name</label>
+<input id="studioName" required>
+
+<label for="studioEmail">Studio Email</label>
+<input id="studioEmail" type="email" required>
+
+<label for="studioCity">Studio City</label>
+<input id="studioCity" required>
+
+<label for="studioState">Studio State</label>
+<input id="studioState" required>
+
+<button type="submit">Add Demo Studio</button>
+</form>
+
+<p class="warning">
+Automatic studio invitations will require a future secure email service.
+No emails are sent in this preview.
+</p>
+
+<button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<section id="request" class="card screen" hidden>
+<h2>Request a Substitute</h2>
+<p>Find coverage for your own dance class.</p>
+
+<form id="requestForm">
+<label for="selectedStudio">Select Your Studio</label>
+<select id="selectedStudio" required></select>
+
+<label for="genre">Dance Genre</label>
+<select id="genre" required>
+<option value="">Select Genre</option>
+<option>Hip Hop</option>
+<option>Jazz</option>
+<option>Ballet</option>
+<option>Tap</option>
+<option>Contemporary</option>
+<option>Lyrical</option>
+<option>Acro</option>
+<option>Musical Theater</option>
+<option>Other</option>
+</select>
+
+<label for="classDate">Class Date</label>
+<input id="classDate" type="date" required>
+
+<label for="startTime">Start Time</label>
+<input id="startTime" type="time" required>
+
+<label for="endTime">End Time</label>
+<input id="endTime" type="time" required>
+
+<label for="level">Class Level</label>
+<select id="level">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option>All Levels</option>
+</select>
+
+<label for="instructions">Class Instructions</label>
+<textarea id="instructions" placeholder="General instructions only. No student names or personal information."></textarea>
+
+<button type="submit">Create Demo Request</button>
+</form>
+
+<p class="warning">
+The studio retains final approval and responsibility for payment agreements.
+</p>
+
+<button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<section id="requests" class="card screen" hidden>
+<h2>My Substitute Requests</h2>
+<div id="requestList"></div>
+<button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<section id="opportunities" class="card screen" hidden>
+<h2>Subbing Opportunities</h2>
+<p>Discover substitute teaching opportunities that match your qualifications and availability.</p>
+<p class="warning">
+Live opportunities and teacher matching are not active yet.
+</p>
+<button class="secondary" onclick="show('dashboard')">Back to Dashboard</button>
+ <button type="button" onclick="window.location.href='./index.html'">Home Menu</button>
+</section>
+
+<footer>
+<p>CONNECT 623 — A Project 623 Initiative</p>
+<p>Made with He[ART]. Built with Passion.</p>
+<p>Development Preview v0.3.0 — Dance Teacher Edition</p>
+<p>&copy; 2026 CONNECT 623</p>
+</footer>
+</main>
+
+<script src="./professional-agreement.js"></script>
+<script src="./smart-matching.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const value = id => $(id).value.trim();
+
+let studios = [];
+let requests = [];
+
+function show(id) {
+  if(!["registration","dashboard","studios","request","requests","opportunities"].includes(id))return;
+  if (id !== "registration" && (!value("teacherName")||!value("email")||!Connect623Agreement.require("teacher", value("teacherName"), value("email"), () => show(id)))) {
+    document.querySelectorAll('.screen').forEach(section => { section.hidden = section.id !== "registration"; });
+    return;
+  }
+  document.querySelectorAll('.screen').forEach(section => {
+    section.hidden = section.id !== id;
+  });
+  window.scrollTo(0, 0);
+}
+
+function addText(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+$('teacherForm').addEventListener('submit', event => {
+  event.preventDefault();
+  $('welcome').textContent = 'Welcome, ' + value('teacherName');
+  $('profileSummary').textContent =
+    value('city') + ', ' + value('state') + ' ' + value('zip') +
+    ' | ' + value('genres') +
+    ' | ' + value('experience') + ' years experience' +
+    ' | $' + Number(value('rate')).toFixed(2) + '/hour' +
+    ' | ' + value('radius') + ' mile travel radius';
+  show('dashboard');
+});
+
+$('studioForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const email = value('studioEmail').toLowerCase();
+
+  if (studios.some(studio => studio.email === email)) {
+    alert('This studio email is already in My Studios.');
+    return;
+  }
+
+  studios.push({
+    name: value('studioName'),
+    email: email,
+    city: value('studioCity'),
+    state: value('studioState')
+  });
+
+  event.target.reset();
+  renderStudios();
+});
+
+function renderStudios() {
+  const list = $('studioList');
+  list.replaceChildren();
+
+  if (!studios.length) {
+    addText(list, 'p', 'No studios added yet.');
+  }
+
+  studios.forEach(studio => {
+    const card = addText(list, 'div', '', 'card');
+    addText(card, 'h3', studio.name);
+    addText(card, 'p', studio.city + ', ' + studio.state);
+    addText(card, 'p', studio.email);
+    addText(card, 'p', 'Demo studio — invitation not sent', 'warning');
+  });
+}
+
+function openRequest() {
+  if (!studios.length) {
+    alert('Please add a studio before requesting coverage.');
+    renderStudios();
+    show('studios');
+    return;
+  }
+
+  const select = $('selectedStudio');
+  select.replaceChildren();
+
+  studios.forEach((studio, index) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = studio.name;
+    select.appendChild(option);
+  });
+
+  const today = new Date();
+  $('classDate').min =
+    today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+
+  show('request');
+}
+
+$('requestForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  if (value('endTime') <= value('startTime')) {
+    alert('End time must be after start time.');
+    return;
+  }
+
+  const studio = studios[Number(value('selectedStudio'))];
+
+  if (!studio) return;
+
+ 
+  requests.push({
+    studio: studio.name,
+    studioEmail: studio.email,
+    studioCity: studio.city,
+    studioState: studio.state,
+    genre: value('genre'),
+    date: value('classDate'),
+    start: value('startTime'),
+    end: value('endTime'),
+    level: value('level'),
+    instructions: value('instructions')
+  });
+
+  event.target.reset();
+  renderRequests();
+  show('requests');
+
+  const previousNotice =
+    document.getElementById('requestSuccess');
+
+  if (previousNotice) previousNotice.remove();
+
+  const success = document.createElement('div');
+
+  success.id = 'requestSuccess';
+  success.setAttribute('role', 'status');
+  success.style.cssText = `
+    background: #173c32;
+    color: #b8f5d2;
+    border: 1px solid #438c65;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  `;
+
+  success.innerHTML = `
+    <strong>Congratulations!</strong>
+    <p>Your substitute request was successfully created.</p>
+    <small>Demo request only. Not yet published.</small>
+  `;
+
+  document.getElementById('requestList').before(success);
+});
+
+function renderRequests() {
+  const list = $('requestList');
+  list.replaceChildren();
+
+  if (!requests.length) {
+    addText(list, 'p', 'No substitute requests yet.');
+  }
+
+  requests.forEach(request => {
+    const card = addText(list, 'div', '', 'card');
+    addText(card, 'h3', request.genre);
+    addText(card, 'p', request.studio);
+    addText(card, 'p',
+      request.date + ' | ' +
+      request.start + ' - ' + request.end +
+      ' | ' + request.level);
+    addText(card, 'p', request.instructions);
+    addText(card, 'p', 'Demo draft — not forwarded to studio', 'warning');
+  });
+}
+</script>
+ 
+<script>
+(function () {
+  const style = document.createElement('style');
+  style.textContent = `
+    .urgency {
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .cancel-button {
+      background: #71313b;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function getUrgency(date) {
+    if (!date) return null;
+
+    const today = new Date();
+    const parts = date.split('-').map(Number);
+    const target = Date.UTC(
+      parts[0], parts[1] - 1, parts[2]
+    );
+    const current = Date.UTC(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+
+    const days = Math.round(
+      (target - current) / 86400000
+    );
+
+    if (days < 0)
+      return ['Past Date', '#475569', days];
+
+    if (days <= 3)
+      return ['Super Urgent', '#b91c1c', days];
+
+    if (days <= 7)
+      return ['Urgent', '#c2410c', days];
+
+    if (days <= 10)
+      return ['Upcoming', '#15803d', days];
+
+    return ['Advance Notice', '#1d4ed8', days];
+  }
+
+  function paintUrgency(element, date) {
+    const result = getUrgency(date);
+
+    if (!result) {
+      element.hidden = true;
+      return;
+    }
+
+    element.hidden = false;
+    element.className = 'urgency';
+    element.style.background = result[1];
+
+    const days = result[2];
+
+    element.textContent = result[0] + ' — ' +
+      (days < 0 ? 'Class date passed' :
+       days === 0 ? 'Today' :
+       days === 1 ? '1 day away' :
+       days + ' days away');
+  }
+
+  const preview = document.createElement('div');
+  preview.hidden = true;
+  preview.setAttribute('aria-live', 'polite');
+
+  $('classDate').after(preview);
+
+  $('classDate').addEventListener('input', () => {
+    paintUrgency(preview, value('classDate'));
+  });
+
+  $('requestForm').addEventListener(
+    'submit', event => {
+      const result = getUrgency(value('classDate'));
+
+      if (!result || result[2] < 0) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        alert('Please select today or a future date.');
+      }
+    }, true
+  );
+
+  const originalOpenRequest = openRequest;
+
+  openRequest = function () {
+    originalOpenRequest();
+    paintUrgency(preview, value('classDate'));
+  };
+
+ 
+  renderRequests = function () {
+    const list = $('requestList');
+    list.replaceChildren();
+
+    let sortMenu = $('requestSort');
+
+    if (!sortMenu) {
+      const controls = document.createElement('div');
+      controls.style.margin = '16px 0';
+
+      const label = document.createElement('label');
+      label.htmlFor = 'requestSort';
+      label.textContent = 'Sort by:';
+
+      sortMenu = document.createElement('select');
+      sortMenu.id = 'requestSort';
+
+      sortMenu.innerHTML = `
+        <option value="newest">Newest Request First</option>
+        <option value="oldest">Oldest Request First</option>
+        <option value="earliest">Class Date - Earliest First</option>
+        <option value="latest">Class Date - Latest First</option>
+      `;
+
+      controls.append(label, sortMenu);
+      list.before(controls);
+
+      sortMenu.addEventListener('change', () => {
+        renderRequests();
+      });
+    }
+
+    if (!requests.length) {
+      addText(list, 'p',
+        'No substitute requests yet.');
+    }
+
+    const sortedRequests = [...requests];
+
+    switch (sortMenu.value) {
+      case 'newest':
+        sortedRequests.reverse();
+        break;
+
+      case 'earliest':
+        sortedRequests.sort((a, b) =>
+          `${a.date}T${a.start}`.localeCompare(
+            `${b.date}T${b.start}`
+          )
+        );
+        break;
+
+      case 'latest':
+        sortedRequests.sort((a, b) =>
+          `${b.date}T${b.start}`.localeCompare(
+            `${a.date}T${a.start}`
+          )
+        );
+        break;
+    }
+
+    sortedRequests.forEach(request => {
+      const card = addText(
+        list, 'div', '', 'card'
+      );
+
+
+      addText(card, 'h3', request.genre);
+      addText(card, 'p', request.studio);
+
+      
+      addText(card, 'p',
+        request.date + ' | ' +
+        Connect623Time.formatTime(request.start) + ' - ' +
+        Connect623Time.formatTime(request.end) + ' | ' +
+        request.level
+      );
+
+
+      addText(card, 'p', request.instructions);
+
+      const urgency = document.createElement('div');
+      card.appendChild(urgency);
+      paintUrgency(urgency, request.date);
+
+      const status = request.status || 'Draft';
+      const expired = getUrgency(request.date)[2] < 0;
+if (status === 'Draft' && !expired) {
+  const matchButton = addText(
+    card, 'button', 'Find Matching Substitutes'
+  );
+
+  matchButton.type = 'button';
+
+  matchButton.onclick = function () {
+    window.connect623ShowMatches(card, request);
+  };
+}
+      if (status === 'Cancelled') {
+        addText(card, 'p',
+          'Status: Cancelled', 'warning');
+        return;
+      }
+
+      if (status === 'Forwarded') {
+        addText(card, 'p',
+          'Demo status: Forwarded to Studio',
+          'success');
+
+        addText(card, 'p',
+          'Simulated only. No message was sent. ' +
+          'Studio approval is still required.',
+          'warning');
+      } else {
+        addText(card, 'p',
+          'Status: Draft — Not Forwarded',
+          'warning');
+
+        if (!expired) {
+          const forward = addText(
+            card, 'button', 'Forward to Studio'
+          );
+
+          forward.onclick = function () {
+            if (!confirm(
+              'Simulate forwarding this request? ' +
+              'No real email will be sent.'
+            )) return;
+
+            if (request.demoLineup) {
+              const result = Connect623Matching.lineup(request.demoLineup.map(t => t ? String(t.id) : ''),window.connect623FindMatches(request));
+              if (result.error) { alert(result.error); return; }
+              request.demoLineup = result.lineup;
+            }
+            request.status = 'Forwarded';
+            renderRequests();
+          };
+        }
+      }
+
+      if (expired) {
+        addText(card, 'p',
+          'This request has expired.', 'warning');
+      }
+
+      const cancel = addText(
+        card, 'button',
+        'Cancel Request', 'cancel-button'
+      );
+
+      cancel.onclick = function () {
+        if (!confirm(
+          'Cancel this demonstration request?'
+        )) return;
+
+        request.status = 'Cancelled';
+        renderRequests();
+      };
+    });
+  };
+
+  function refreshUrgency() {
+    if (!$('requests').hidden) {
+      renderRequests();
+    }
+
+    if (!$('request').hidden) {
+      paintUrgency(preview, value('classDate'));
+    }
+  }
+
+  setInterval(refreshUrgency, 60000);
+
+  document.addEventListener(
+    'visibilitychange', () => {
+      if (!document.hidden) refreshUrgency();
+    }
+  );
+
+  document.querySelectorAll('footer p')
+    .forEach(p => {
+      if (p.textContent.includes(
+        'Development Preview v0.3.0'
+      )) {
+        p.textContent =
+          'Development Preview v0.4.0 — ' +
+          'Substitute Request Edition';
+      }
+    });
+})();
+</script>
+
+<script>
+(function () {
+
+  // Shared development-only matching rules and original demo network.
+  window.connect623DemoTeachers = Connect623Matching.demoTeachers;
+  window.connect623FindMatches = function(request) {
+    const associated = request.studioEmail
+      ? studios.filter(s => s.email === request.studioEmail)
+      : studios.filter(s => s.name === request.studio);
+    if (associated.length !== 1) return [];
+    const studio = request.studioCity && request.studioState
+      ? {city:request.studioCity,state:request.studioState} : associated[0];
+    return Connect623Matching.find(request,studio,window.connect623DemoTeachers,value("teacherName"));
+  };
+
+})();
+</script>
+
+<script>
+(function () {
+
+  window.connect623ShowMatches = function(card, request) {
+
+    if ((request.status || 'Draft') !== 'Draft') return;
+
+    const previous = card.querySelector('.matching-panel');
+    if (previous) previous.remove();
+
+    const panel = document.createElement('div');
+    panel.className = 'matching-panel';
+    panel.style.marginTop = '20px';
+    panel.style.padding = '15px';
+    panel.style.border = '1px solid #526d91';
+    panel.style.borderRadius = '12px';
+
+    card.appendChild(panel);
+
+    function text(tag, content, parent = panel) {
+      const element = document.createElement(tag);
+      element.textContent = content;
+      parent.appendChild(element);
+      return element;
+    }
+
+    text('h3', 'Matching Substitutes');
+
+    text('p', 'Original Eight — Demo Teacher Network');
+
+    text('p', 'Fictional profiles only. Genre, full class time and estimated straight-line travel radius checked. Rate agreement, class-level qualifications and real availability are not verified.');
+
+    let matches;
+
+    try {
+      matches = window.connect623FindMatches(request);
+    } catch (error) {
+      text('p', 'Matching unavailable. Please check the demo request.');
+      return;
+    }
+
+    text('p', matches.length + ' qualified demo substitute(s) found.');
+
+    if (!matches.length) {
+      text('p', 'No matching substitutes found. You may still forward your request to the studio.');
+      return;
+    }
+
+    matches.forEach(teacher => {
+
+      const profile = document.createElement('div');
+
+      profile.style.border = '1px solid #405575';
+      profile.style.borderRadius = '10px';
+      profile.style.padding = '12px';
+      profile.style.marginBottom = '12px';
+
+      panel.appendChild(profile);
+
+      text('h3', teacher.name, profile);
+
+      text('p',
+        teacher.city + ', ' + teacher.state,
+        profile
+      );
+
+      text('p',
+        teacher.genres.join(', '),
+        profile
+      );
+
+      text('p',
+        teacher.experience + ' years of demo experience',
+        profile
+      );
+
+      text('p',
+        'Approximate distance: ' +
+        Number(teacher.distance).toFixed(1) +
+        ' miles',
+        profile
+      );
+
+      text('p',
+        'Travel radius: ' +
+        teacher.radius + ' miles',
+        profile
+      );
+      text('p', 'Preferred rate: $' + Number(teacher.rate).toFixed(2) + '/hour | Estimated class pay: $' + teacher.estimatedTotal.toFixed(2), profile);
+
+    });
+
+    text('h3', 'Build Your Substitute Lineup');
+
+    text('p',
+      'Select up to three candidates. Studio approval and individual substitute acceptance are still required.'
+    );
+
+    const roles = [
+      'Primary Substitute',
+      'First Backup',
+      'Second Backup'
+    ];
+
+    const selections = [];
+
+    const saved = request.demoLineup || [];
+
+    roles.forEach((role, index) => {
+
+      text('label', role);
+
+      const select = document.createElement('select');
+
+      select.style.width = '100%';
+      select.style.marginBottom = '15px';
+
+      const empty = document.createElement('option');
+
+      empty.value = '';
+      empty.textContent = 'Not selected';
+
+      select.appendChild(empty);
+
+      matches.forEach(teacher => {
+
+        const option = document.createElement('option');
+
+        option.value = String(teacher.id);
+        option.textContent = teacher.name;
+
+        select.appendChild(option);
+
+      });
+
+      select.value = saved[index]
+        ? String(saved[index].id)
+        : '';
+
+      panel.appendChild(select);
+
+      selections.push(select);
+
+    });
+
+    const save = text('button', 'Save Demo Substitute Lineup');
+
+    save.type = 'button';
+
+    const message = text('p', '');
+
+    save.onclick = function () {
+
+      if ((request.status || 'Draft') !== 'Draft') return;
+      const ids = selections.map(select => select.value);
+      const currentMatches = window.connect623FindMatches(request);
+      const result = Connect623Matching.lineup(ids,currentMatches);
+      if (result.error) { message.textContent = result.error; return; }
+      request.demoLineup = result.lineup;
+      const chosen = ids.filter(Boolean);
+
+      message.style.color = '#b9e7c8';
+
+      message.textContent =
+        'Demo lineup saved: ' +
+        chosen.length + ' of 3 candidates selected. ' +
+        'No real booking or notification was created. Lineup is retained for this page session only.';
+
+    };
+
+  };
+
+  document.querySelectorAll('footer p')
+    .forEach(p => {
+
+      if (p.textContent.includes(
+        'Development Preview v0.4.0'
+      )) {
+
+        p.textContent =
+          'Development Preview v0.5.0 — ' +
+          'Substitute Matching Edition';
+
+      }
+
+    });
+
+})();
+
+</script>
+<script src="./time-controls.js"></script>
+ <script>
+  Connect623Time.enhanceAll(
+    document.getElementById("requestForm")
+  );
+</script>
+<script src="./teacher-profile.js"></script>
+<script src="./smart-availability.js"></script>
+</body>
+</html>
+

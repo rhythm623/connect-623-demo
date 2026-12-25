@@ -1,0 +1,1 @@
+window.CONNECT623_REGISTRATION_CONFIG = Object.freeze({enabled:false,projectUrl:"",publishableKey:""});
